@@ -2,7 +2,7 @@
 
 ## Supported execution model
 
-The M1a primitives run synchronously on one JavaScript thread. All inputs are explicit.
+The core primitives run synchronously on one JavaScript thread. All inputs are explicit.
 Core reads no clock, device, file or browser state. Direction tables are initialized
 once. Callers treat their elements as read-only and index with `frame & 15`.
 
@@ -57,9 +57,29 @@ instances keep independent accumulators and share synchronous eight-byte scratch
 Byte ranges are half-open, relative to the supplied view. Invalid ranges throw
 before any update. The digest is eight lowercase hex digits.
 
-The hash mechanism is locked in M1. State coverage and store order will be
-locked in M2 under §10.2. Raw multibyte typed-array views assume a little-endian
-host under §8. Explicit scalar encoding is independent of host byte order.
+**State coverage (§10.2).** Hash at tick boundaries in this order:
+
+1. Allocator `highWater`, free count, and skipped spawn count as `u32`. Then
+   active flags (`u8`) and generations (`u32`) up to `highWater`, followed by the
+   live free-stack prefix (`u16`) in backing-store order. Active flags and
+   generations identify retired columns. Unused stack cells have no effect.
+2. Float64 SoA columns up to `highWater`, including vacant columns:
+   `kind`, `actorSlot`, `x`, `y`, `previousX`, `previousY`, `radius`,
+   `velocityX`, `velocityY`, `facingX`, `facingY`, `dashX`, `dashY`,
+   `dashTicks`, `dashCooldownTicks`, `invulnerableTicks`, `previousInput`,
+   `pips`, `spawnIndex`, `waypointIndex`, `splitGraceTicks`,
+   `primedSlotPlusOne`, `primedTick`.
+3. Dash-hit handle rows (`u32`), one per actor slot in order 0–5, each up to
+   `highWater`.
+4. Tick, round, RNG words a–d, wave ID, actor count, enemies remaining, and
+   outcome (running 0, round-ended 1, cleared 2, failed 3), each as `u32`.
+
+Raw multibyte typed-array views assume a little-endian host under §8.
+Explicit scalar encoding is independent of host byte order. The wave config
+and tapes are replay inputs. Presentation, pending input and temporary
+working buffers stay outside the state digest. `World.reset()` restores the
+allocator and stores. The caller supplies fresh wave counters and a reseeded
+RNG on canonical reset.
 
 ## Threat model
 
@@ -73,12 +93,12 @@ host under §8. Explicit scalar encoding is independent of host byte order.
 | Iteration order                 | Enumeration changes updates                       | Ascending indices and explicit system order                | rejects for-in iteration in core                          | Lint diagnostic or different outcomes        |
 | Collision order                 | Simultaneous hits resolve differently             | Resolve by enemy index then slot                           | planned: M3                                               | Different hit sequence                       |
 | Event order                     | Same-tick notifications change order              | Emit by system, entity and slot                            | planned: M7                                               | Changed ordered event stream                 |
-| Input sampling                  | A short press disappears between ticks            | Latch edges and sample per tick                            | planned: M2                                               | Captured input differs                       |
-| Incomplete reset                | A later attempt inherits state                    | Compare reset against a fresh world                        | planned: M4                                               | Post-reset hash differs                      |
+| Input sampling                  | A short press disappears between ticks            | Latch edges and sample per tick                            | records one fixed tick for a press and release            | Captured input differs                       |
+| Incomplete reset                | A later attempt inherits state                    | Compare reset against a fresh world                        | world reset equals a fresh hash                           | Post-reset hash differs                      |
 | Unserialized RNG state          | Draws diverge after restore                       | Save every word in locked order                            | restores 1000 outputs after a 500-draw checkpoint         | First different restored word                |
 | Hidden subsystem state          | Cache state affects gameplay                      | Identify authoritative fields and exercise repeated resets | planned: M4                                               | Replayed outcome differs                     |
-| Presentation writing to the sim | Rendering mutates state                           | Read-only WorldView boundary                               | planned: M2                                               | Hash changes during a read                   |
-| ID recycling                    | A stale handle points at a new entity             | Generation checks and slot retirement                      | planned: M2                                               | Stale handle resolves                        |
+| Presentation writing to the sim | Rendering mutates state                           | Read-only WorldView boundary                               | type check restricts view to read-only indexing           | Hash changes during a read                   |
+| ID recycling                    | A stale handle points at a new entity             | Generation checks and slot retirement                      | stale handle and generation exhaustion tests              | Stale handle resolves                        |
 | Data changes                    | Fixture inputs change                             | Version outcome changes and reject incompatible fixtures   | planned: M4                                               | Re-record-required diagnostic                |
 
 ## Known limitations
@@ -91,7 +111,8 @@ does not guarantee arbitrary NaN payload preservation. A 32-bit digest can colli
 
 ## Verification scope
 
-Node tests exercise the primitives, lint rules, local byte encoding and RNG
-streams. Cross-engine determinism remains NOT VERIFIED until the M11 browser
+Node tests exercise the primitives, lint rules, local byte encoding, RNG
+streams, ECS, input latching and tape round trips. Cross-engine determinism
+remains NOT VERIFIED until the M11 browser
 golden job passes on Chromium and Firefox. Browser timing, visibility handling,
 whole-world replay and deployment require separate verification.

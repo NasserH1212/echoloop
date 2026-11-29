@@ -2,6 +2,8 @@
 
 ## Status
 
+M2 — VERIFIED on 2026-11-29. The developer approved the 156/156 result under contract §3.4.
+
 M1 — VERIFIED on 2026-11-29. The developer approved the local test output and confirmed the live Pages readout and hidden-tab recovery under contract §3.4.
 
 M1a — VERIFIED locally on 2026-11-27 by the developer.
@@ -16,11 +18,10 @@ M0 — VERIFIED on 2026-11-25. The ECHOLOOP title screen is live on [GitHub Page
   ticks per frame and discard excess whole ticks. A 1e-6 ms scheduling tolerance
   stays outside core. Hide/resume clears the remainder and previous timestamp.
 - `Math.imul` and the 32-bit bitwise operators `|`, `&`, `^`, `~`, `<<`, `>>`, and `>>>` are exactly specified integer operations and are allowed in core alongside the operations permitted by contract §8.
-- The hash mechanism is locked in M1: FNV-1a 32-bit with explicit little-endian scalars.
-  The state coverage list will be locked in M2 under contract §10.2.
+- FNV-1a 32-bit uses explicit little-endian scalars. M2 locks the exact [SoA and state-hash order](determinism.md#hash-encoding-and-coverage-policy) under §10.1–2.
+- M2 locks the [WorldView and allocator contract](architecture.md#world-and-entity-lifetime) and the [v1 RLE tape layout](architecture.md#tick-input-and-tapes) under §10.1 and §10.3.
 - Byte ranges are half-open. State and normalization offsets count elements;
   invalid slices throw RangeError before mutation.
-
 - Node.js 26, npm lockfile, strict TypeScript, Vite, and PixiJS v8.
 - Pages base path: `/echoloop/`.
 - Landing canvas: 1600 × 1000 with a 16:10 display area.
@@ -30,19 +31,19 @@ M0 — VERIFIED on 2026-11-25. The ECHOLOOP title screen is live on [GitHub Page
 
 ## Public Contract Changes
 
-None.
+M2 completes the §7 type definitions and adds the locked ECS, input and tape interfaces. Existing M1 contracts retain their signatures.
 
 ## Files by Module
 
+- M2 ECS and replay are in `src/core/ecs/`, `src/core/replay/` and `src/core/types.ts`. Input is in `src/app/input-latch.ts` and `src/input/keyboard.ts`.
+- M2 tests cover ECS, tape validation and round trips, and keyboard-to-fixed-step recording in `tests/unit/`, `tests/property/` and `tests/integration/`.
 - Runtime: `src/app/loop/`, `src/ui/tick-readout.ts`, `docs/architecture.md`.
 - Runtime tests: `tests/unit/fixed-step.test.ts`, `tests/integration/game-loop.test.ts`.
-
 - Core primitives: `src/core/time.ts`, `src/core/types.ts`, `src/core/math/vector.ts`,
   `src/core/rng/sfc32.ts`, `src/core/hash/state-hasher.ts`.
 - M1a verification: `tests/unit/m1-purity.test.mjs`, `tests/unit/time-math.test.ts`,
   `tests/unit/state-hasher.test.ts`, `tests/property/sfc32.test.ts` and its BigInt
   reference. Numeric policy and threat model: `docs/determinism.md`.
-
 - Application: `index.html`, `src/main.ts`.
 - Presentation: `src/render/landing.ts`, `src/ui/landing.css`, `public/fonts/`.
 - Tooling: `tooling/core-purity.mjs`, `tooling/fetch-fonts.mjs`, root configs.
@@ -62,6 +63,7 @@ None.
 - 2026-11-29, developer observation on Pages, tab visible: `TICK 3970 · SIM 60 Hz · FPS 60` → `TICK 4268 · SIM 61 Hz · FPS 61` in five seconds. The 298 steps averaged 59.6 per second.
 - Same developer, tab hidden for about 10.1 seconds: `TICK 3014` before switching, `TICK 3026 · SIM 0 Hz · FPS 1` on return, then `TICK 3137 · SIM 62 Hz · FPS 31` about two seconds later. The displayed count advanced by 12 across the switch and by 111 after return. The developer observed no catch-up burst.
 - The readout refreshes at most every 250 ms. After a long pause, the first frame starts a fresh one-second measurement window. The later sample counted 62 simulation steps over 31 presentation frames, consistent with two steps per frame on average.
+- 2026-11-29, M2 local check (Codex, Windows) passed `npm.cmd run verify`. All 156 tests in 13 files passed, including ECS and tape properties and the fixed-step keyboard integration. Formatting, lint, typecheck and production build passed.
 
 ## Waves
 
@@ -74,4 +76,4 @@ render cost, library compatibility, and deployment.
 
 ## Next Tasks
 
-1. M2 — DEFERRED pending separate developer approval.
+1. M3 — DEFERRED pending separate developer approval.
