@@ -2,7 +2,7 @@
 
 ## Status
 
-M1b — DELIVERED and deployed. Manual display and visibility checks pending.
+M1 — VERIFIED on 2026-11-29. The developer approved the local test output and confirmed the live Pages readout and hidden-tab recovery under contract §3.4.
 
 M1a — VERIFIED locally on 2026-11-27 by the developer.
 
@@ -57,7 +57,11 @@ None.
 - 2026-11-27: Developer screenshots confirmed M1a, 105/105 and a 427 ms Vite build.
 - 2026-11-27 and 2026-11-28: M1b Windows `npm.cmd run verify` passed 119/119 across eight files, including 14 new timing and readout tests. ESLint, TypeScript and Vite passed.
 - 2026-11-28: GitHub Actions verified and deployed `d459f2b` to Pages. Both `build / verify` and `deploy` succeeded. [M1 run](https://github.com/NasserH1212/echoloop/actions/runs/46161132636)
-- Automated integration covers a ten-second hidden interval. Live TICK, SIM, display FPS and return from a hidden tab await a developer browser observation.
+- 2026-11-29, new local check at `d189d2e` (Codex, Windows): `npm.cmd run verify` passed formatting, lint, typecheck, all 119 tests in eight files, and the production build. An initial sandbox run stopped at `spawn EPERM` before tests started.
+- The fixed-step tests produced 600 ticks in ten seconds at each of nine simulated refresh rates from 30 to 240 Hz. The visibility integration test kept the tick count unchanged on the first frame after a ten-second gap, with zero elapsed time and zero interpolation remainder.
+- 2026-11-29, developer observation on Pages, tab visible: `TICK 3970 · SIM 60 Hz · FPS 60` → `TICK 4268 · SIM 61 Hz · FPS 61` in five seconds. The 298 steps averaged 59.6 per second.
+- Same developer, tab hidden for about 10.1 seconds: `TICK 3014` before switching, `TICK 3026 · SIM 0 Hz · FPS 1` on return, then `TICK 3137 · SIM 62 Hz · FPS 31` about two seconds later. The displayed count advanced by 12 across the switch and by 111 after return. The developer observed no catch-up burst.
+- The readout refreshes at most every 250 ms. After a long pause, the first frame starts a fresh one-second measurement window. The later sample counted 62 simulation steps over 31 presentation frames, consistent with two steps per frame on average.
 
 ## Waves
 
@@ -70,4 +74,4 @@ render cost, library compatibility, and deployment.
 
 ## Next Tasks
 
-1. Verify the deployed readout, display refresh and hidden-tab behavior.
+1. M2 — DEFERRED pending separate developer approval.
