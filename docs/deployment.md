@@ -1,14 +1,12 @@
 # Release and deployment
 
-The public [Pages URL](https://nasserh1212.github.io/echoloop/) returned HTTP
-200 on 2026-11-30. The observed `origin/main` was `d29decb`. The final
-workspace build is available from local preview. A Pages deployment and
-developer confirmation of this build remain pending.
-
-The release verification branch passed the Node checks, production build
-and the Chromium and Firefox browser replay job. The First-Impression
-Gate remains open before a merge to `main`.
-[Verification run](https://github.com/NasserH1212/echoloop/actions/runs/46435133535)
+The developer approved a public beta on the [Pages URL](https://nasserh1212.github.io/echoloop/)
+on 2026-11-30 after accepting the automated checks. The verification branch
+passed the Node checks, production build and Chromium and Firefox replay job.
+The First-Impression Gate, Feel Gates 1 and 3, physical display smoothness,
+the spatial overlay and human accessibility checks remain pending for
+acceptance. [Verification run](https://github.com/NasserH1212/echoloop/actions/runs/46435648666) ·
+[Pages deployment history](https://github.com/NasserH1212/echoloop/actions/workflows/deploy.yml)
 
 1. In the repository's GitHub **Settings → Pages**, choose **GitHub Actions**
    under **Build and deployment → Source**.
