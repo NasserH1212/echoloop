@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": 1,
+  "seed": 2026,
+  "acts": [
+    [
+      {
+        "drifter": 3,
+        "shield": 0,
+        "splitter": 0,
+        "sync": 0
+      },
+      {
+        "drifter": 4,
+        "shield": 0,
+        "splitter": 0,
+        "sync": 0
+      },
+      {
+        "drifter": 5,
+        "shield": 0,
+        "splitter": 0,
+        "sync": 0
+      },
+      {
+        "drifter": 4,
+        "shield": 1,
+        "splitter": 0,
+        "sync": 0
+      }
+    ],
+    [
+      {
+        "drifter": 4,
+        "shield": 2,
+        "splitter": 0,
+        "sync": 0
+      },
+      {
+        "drifter": 5,
+        "shield": 2,
+        "splitter": 0,
+        "sync": 0
+      },
+      {
+        "drifter": 4,
+        "shield": 2,
+        "splitter": 1,
+        "sync": 0
+      },
+      {
+        "drifter": 4,
+        "shield": 2,
+        "splitter": 2,
+        "sync": 0
+      }
+    ],
+    [
+      {
+        "drifter": 4,
+        "shield": 2,
+        "splitter": 1,
+        "sync": 1
+      },
+      {
+        "drifter": 4,
+        "shield": 2,
+        "splitter": 2,
+        "sync": 1
+      },
+      {
+        "drifter": 4,
+        "shield": 2,
+        "splitter": 2,
+        "sync": 2
+      },
+      {
+        "drifter": 4,
+        "shield": 3,
+        "splitter": 2,
+        "sync": 2
+      }
+    ]
+  ],
+  "proofs": [
+    {
+      "waveId": 1,
+      "seed": 2026,
+      "fixtureName": "proof-wave-01.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 2,
+      "seed": 2026,
+      "fixtureName": "proof-wave-02.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 3,
+      "seed": 2026,
+      "fixtureName": "proof-wave-03.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 4,
+      "seed": 2026,
+      "fixtureName": "proof-wave-04.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 5,
+      "seed": 2026,
+      "fixtureName": "proof-wave-05.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 6,
+      "seed": 2026,
+      "fixtureName": "proof-wave-06.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 7,
+      "seed": 2026,
+      "fixtureName": "proof-wave-07.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 8,
+      "seed": 2026,
+      "fixtureName": "proof-wave-08.json",
+      "echoes": 0
+    },
+    {
+      "waveId": 9,
+      "seed": 2026,
+      "fixtureName": "proof-wave-09.json",
+      "echoes": 1
+    },
+    {
+      "waveId": 10,
+      "seed": 2026,
+      "fixtureName": "proof-wave-10.json",
+      "echoes": 1
+    },
+    {
+      "waveId": 11,
+      "seed": 2026,
+      "fixtureName": "proof-wave-11.json",
+      "echoes": 1
+    },
+    {
+      "waveId": 12,
+      "seed": 2026,
+      "fixtureName": "proof-wave-12.json",
+      "echoes": 1
+    }
+  ]
+}

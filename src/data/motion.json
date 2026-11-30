@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "motions": {
+    "RewindScrub": {
+      "durationMs": 1200,
+      "easing": "easeInOutSine",
+      "reduced": { "kind": "fade-to-black", "durationMs": 300 }
+    },
+    "HitStop": {
+      "durationMs": 60,
+      "easing": "linear",
+      "reduced": { "kind": "none" }
+    },
+    "SliceShockwave": {
+      "durationMs": 280,
+      "easing": "easeOutQuad",
+      "reduced": { "kind": "thin-ring" }
+    },
+    "ShardBurst": {
+      "durationMs": 480,
+      "easing": "physical-drag",
+      "reduced": { "kind": "particle-count", "factor": 0.3 }
+    },
+    "CameraShake": {
+      "durationMs": 160,
+      "easing": "easeOutQuad",
+      "reduced": { "kind": "shake", "factor": 0.5 }
+    },
+    "LastCutDilation": {
+      "durationMs": 600,
+      "easing": "easeOutQuad",
+      "reduced": { "kind": "label-only" }
+    },
+    "EchoSpawn": {
+      "durationMs": 350,
+      "easing": { "stiffness": 180, "damping": 15 },
+      "reduced": { "kind": "fade", "durationMs": 150 }
+    },
+    "DamageVignette": {
+      "durationMs": 250,
+      "easing": "easeOutQuad",
+      "reduced": { "kind": "static-frame", "durationMs": 400 }
+    },
+    "GridPulse": {
+      "durationMs": 4800,
+      "easing": "easeInOutSine",
+      "reduced": { "kind": "none" }
+    },
+    "TimerPulse": {
+      "durationMs": 400,
+      "easing": "easeInOutSine",
+      "reduced": { "kind": "color-shift" }
+    },
+    "BootReveal": {
+      "durationMs": 900,
+      "easing": "easeOutExpo",
+      "reduced": { "kind": "fade", "durationMs": 200 }
+    },
+    "StartHover": {
+      "durationMs": 160,
+      "easing": { "stiffness": 300, "damping": 20 },
+      "reduced": { "kind": "color-only" }
+    },
+    "StartPress": {
+      "durationMs": 310,
+      "easing": "easeOutBack",
+      "reduced": { "kind": "color-only" }
+    },
+    "ArenaDive": {
+      "durationMs": 700,
+      "easing": "easeInOutCubic",
+      "reduced": { "kind": "crossfade", "durationMs": 250 }
+    },
+    "WaveClearCard": {
+      "durationMs": 500,
+      "easing": "easeOutExpo",
+      "reduced": { "kind": "instant" }
+    },
+    "MenuTransition": {
+      "durationMs": 240,
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "reduced": { "kind": "fade", "durationMs": 120 }
+    },
+    "WinSequence": {
+      "durationMs": 1800,
+      "easing": "composite",
+      "reduced": { "kind": "card-only" }
+    },
+    "LoseSequence": {
+      "durationMs": 900,
+      "easing": "easeOutQuad",
+      "reduced": { "kind": "fade", "durationMs": 120 }
+    }
+  }
+}

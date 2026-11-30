@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "radius": { "drifter": 26, "shield": 32, "splitter": 32, "sync": 30 },
+  "shieldTurnBlend": 0.12,
+  "splitOffset": 33,
+  "splitChildRadius": 19,
+  "splitChildSpeedPerSecond": 100,
+  "splitGraceMs": 100,
+  "syncWindowMs": 100,
+  "layout": {
+    "attemptsPerSpawn": 48,
+    "minimumActorGap": 145,
+    "minimumEnemyGap": 24,
+    "maximumEnemies": 18,
+    "patrolOffset": 70,
+    "patrolSpeedPerSecond": 95,
+    "driftMinSpeedPerSecond": 70,
+    "driftMaxSpeedPerSecond": 135,
+    "orbitRadius": 52,
+    "orbitCos": 0.9995500337489875,
+    "orbitSin": 0.02999550020249566
+  }
+}

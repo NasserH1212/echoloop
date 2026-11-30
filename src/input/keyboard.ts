@@ -1,16 +1,9 @@
 import { INPUT_BIT, InputLatch } from '../app/input-latch';
 import type { InputFrame } from '../app/input-latch';
+import { DEFAULT_BINDINGS, KEY_ACTIONS } from '../app/key-bindings';
+import type { KeyboardBindings } from '../app/key-bindings';
 
-type Action = keyof typeof INPUT_BIT;
-export type KeyboardBindings = Readonly<Record<Action, readonly string[]>>;
-
-const DEFAULT_BINDINGS: KeyboardBindings = {
-  Up: ['KeyW', 'ArrowUp'],
-  Down: ['KeyS', 'ArrowDown'],
-  Left: ['KeyA', 'ArrowLeft'],
-  Right: ['KeyD', 'ArrowRight'],
-  Dash: ['Space'],
-};
+export type { KeyboardBindings } from '../app/key-bindings';
 
 export interface KeyboardInput {
   sample(): InputFrame;
@@ -27,7 +20,7 @@ export function attachKeyboard(
   bindings: KeyboardBindings = DEFAULT_BINDINGS,
 ): KeyboardInput {
   const masks = new Map<string, InputFrame>();
-  for (const action of Object.keys(INPUT_BIT) as Action[]) {
+  for (const action of KEY_ACTIONS) {
     for (const code of bindings[action])
       masks.set(code, (masks.get(code) ?? 0) | INPUT_BIT[action]);
   }
@@ -44,6 +37,14 @@ export function attachKeyboard(
   function keydown(event: KeyboardEvent): void {
     const mask = masks.get(event.code);
     if (mask === undefined || visibility.hidden) return;
+    if (
+      typeof HTMLElement !== 'undefined' &&
+      event.target instanceof HTMLElement &&
+      event.target.closest(
+        'button,input,select,textarea,a[href],[contenteditable]',
+      )
+    )
+      return;
     event.preventDefault();
     if (event.repeat || down.has(event.code)) return;
     down.add(event.code);
@@ -53,8 +54,8 @@ export function attachKeyboard(
 
   function keyup(event: KeyboardEvent): void {
     if (!masks.has(event.code) || visibility.hidden) return;
-    event.preventDefault();
     if (!down.delete(event.code)) return;
+    event.preventDefault();
     held = 0;
     for (const code of down) held |= masks.get(code)!;
   }

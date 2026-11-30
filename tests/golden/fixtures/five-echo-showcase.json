@@ -1,0 +1,19 @@
+{
+  "fixtureVersion": 1,
+  "simVersion": 3,
+  "tapeVersion": 1,
+  "name": "five-echo-showcase",
+  "waveId": 65537,
+  "seed": 2026,
+  "rounds": [
+    "AbAEABwACBMAABkAGAEAAGcE",
+    "AbAEABwABBMAABkAFAEAAGcE",
+    "AbAEABwAARMAABkAEQEAAGcE",
+    "AbAEABwAAhMAABkAEgEAAGcE",
+    "AbAEABwACRUAABcAGQEAAGcE",
+    "AUwAABwACRUAABcAGQEAAAMA"
+  ],
+  "ticks": 6076,
+  "expectedOutcome": "cleared",
+  "expectedHash": "4a47ad2e"
+}

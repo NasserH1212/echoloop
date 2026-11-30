@@ -1,0 +1,12 @@
+{
+  "fixtureVersion": 1,
+  "simVersion": 3,
+  "tapeVersion": 1,
+  "name": "shield-rear-cut",
+  "waveId": 4,
+  "seed": 2026,
+  "rounds": ["ARMAAQwAFQEAAAYA"],
+  "ticks": 19,
+  "expectedOutcome": "running",
+  "expectedHash": "e5b84209"
+}

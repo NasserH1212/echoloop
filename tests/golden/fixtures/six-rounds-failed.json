@@ -1,0 +1,19 @@
+{
+  "fixtureVersion": 1,
+  "simVersion": 2,
+  "tapeVersion": 1,
+  "name": "six-rounds-failed",
+  "waveId": 1,
+  "seed": 2026,
+  "rounds": [
+    "AbAEALAE",
+    "AbAEALAE",
+    "AbAEALAE",
+    "AbAEALAE",
+    "AbAEALAE",
+    "AbAEALAE"
+  ],
+  "ticks": 7200,
+  "expectedOutcome": "failed",
+  "expectedHash": "6fc0c9ec"
+}

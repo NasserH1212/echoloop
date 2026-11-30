@@ -19,13 +19,17 @@
     "verify": "npm run format && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
-    "pixi.js": "8"
+    "pixi.js": "8",
+    "zzfx": "^1.4.0"
   },
   "devDependencies": {
     "@eslint/js": "latest",
     "@types/node": "26",
+    "@vitest/browser": "^5.1.1",
+    "@vitest/browser-playwright": "^5.1.1",
     "eslint": "latest",
     "fast-check": "latest",
+    "playwright": "^1.65.1",
     "prettier": "latest",
     "typescript": "latest",
     "typescript-eslint": "latest",

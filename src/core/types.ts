@@ -20,7 +20,7 @@ export interface InputSource {
 
 export type EnemyKind = 'drifter' | 'shield' | 'splitter' | 'sync';
 export type WaveOutcome = 'running' | 'round-ended' | 'cleared' | 'failed';
-export const SIM_VERSION = 1;
+export const SIM_VERSION = 3;
 
 export const EVENT = {
   DashStarted: 1,

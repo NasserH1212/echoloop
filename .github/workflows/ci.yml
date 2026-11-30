@@ -34,6 +34,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm exec -- playwright install --with-deps chromium firefox
+      - run: npm exec -- vitest run --config vitest.browser.config.ts
 
       - name: Upload checked site
         if: ${{ inputs.upload_pages }}

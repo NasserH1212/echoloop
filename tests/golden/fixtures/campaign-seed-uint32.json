@@ -1,0 +1,12 @@
+{
+  "fixtureVersion": 1,
+  "simVersion": 3,
+  "tapeVersion": 1,
+  "name": "campaign-seed-uint32",
+  "waveId": 12,
+  "seed": 4294967295,
+  "rounds": ["AbsAAgQAGAEAAksABWsA"],
+  "ticks": 187,
+  "expectedOutcome": "running",
+  "expectedHash": "490cf575"
+}

@@ -91,15 +91,15 @@ RNG on canonical reset.
 | Variable timestep               | Refresh rate changes progress                     | Fixed application steps                                    | advances 60 ticks per second at 144 Hz                    | Different tick counts for equal elapsed time |
 | Tick boundaries                 | Rounding shifts expiry                            | Convert once with the specified formula                    | converts 120 ms to 7 ticks                                | Unexpected tick count                        |
 | Iteration order                 | Enumeration changes updates                       | Ascending indices and explicit system order                | rejects for-in iteration in core                          | Lint diagnostic or different outcomes        |
-| Collision order                 | Simultaneous hits resolve differently             | Resolve by enemy index then slot                           | planned: M3                                               | Different hit sequence                       |
-| Event order                     | Same-tick notifications change order              | Emit by system, entity and slot                            | planned: M7                                               | Changed ordered event stream                 |
+| Collision order                 | Simultaneous hits resolve differently             | Resolve by enemy index then slot                           | high-speed sweep with two simultaneous actors             | Different hit sequence                       |
+| Event order                     | Same-tick notifications change order              | Emit by system, entity and slot                            | M3 asserts dash, slice and clear order                    | Changed ordered event stream                 |
 | Input sampling                  | A short press disappears between ticks            | Latch edges and sample per tick                            | records one fixed tick for a press and release            | Captured input differs                       |
-| Incomplete reset                | A later attempt inherits state                    | Compare reset against a fresh world                        | world reset equals a fresh hash                           | Post-reset hash differs                      |
+| Incomplete reset                | A later attempt inherits state                    | Compare reset against a fresh world                        | M3 reset equals the fresh hash and repeats the run        | Post-reset hash differs                      |
 | Unserialized RNG state          | Draws diverge after restore                       | Save every word in locked order                            | restores 1000 outputs after a 500-draw checkpoint         | First different restored word                |
-| Hidden subsystem state          | Cache state affects gameplay                      | Identify authoritative fields and exercise repeated resets | planned: M4                                               | Replayed outcome differs                     |
+| Hidden subsystem state          | Cache state affects gameplay                      | Identify authoritative fields and exercise repeated resets | M4 reset matches a fresh attempt with two actors          | Replayed outcome differs                     |
 | Presentation writing to the sim | Rendering mutates state                           | Read-only WorldView boundary                               | type check restricts view to read-only indexing           | Hash changes during a read                   |
 | ID recycling                    | A stale handle points at a new entity             | Generation checks and slot retirement                      | stale handle and generation exhaustion tests              | Stale handle resolves                        |
-| Data changes                    | Fixture inputs change                             | Version outcome changes and reject incompatible fixtures   | planned: M4                                               | Re-record-required diagnostic                |
+| Data changes                    | Fixture inputs change                             | Version outcome changes and reject incompatible fixtures   | M4 rejects all three version mismatches                   | Re-record-required diagnostic                |
 
 ## Known limitations
 
@@ -112,7 +112,60 @@ does not guarantee arbitrary NaN payload preservation. A 32-bit digest can colli
 ## Verification scope
 
 Node tests exercise the primitives, lint rules, local byte encoding, RNG
-streams, ECS, input latching and tape round trips. Cross-engine determinism
-remains NOT VERIFIED until the M11 browser
-golden job passes on Chromium and Firefox. Browser timing, visibility handling,
-whole-world replay and deployment require separate verification.
+streams, ECS, input latching, tape round trips, the swept capsule, and the live
+wave runner. Cross-engine determinism remains NOT VERIFIED until the M11
+browser golden job passes on Chromium and Firefox.
+
+M5 compares spatial candidates filtered by the capsule test with a full scan.
+It also compares the live simulation's ordered slice events with a
+post-movement brute-force oracle. Cell ownership and query stamps derive from
+the current enemies and swept paths. They are excluded from the state digest.
+
+## Golden replays
+
+Fixture v1 contains `fixtureVersion`, `simVersion`, `tapeVersion`, `name`,
+`waveId`, `seed`, `rounds`, `ticks`, `expectedOutcome`, and `expectedHash`.
+`rounds` contains one to six encoded tapes in order. `ticks` is their total
+frame count. Every tape before the last must end on a timeout that allows
+another round. The last tape can be partial. Replay starts the same runner as
+the browser, feeds every live frame, and uses the resulting tape for each Echo.
+It checks tick count and outcome before comparing the final state digest.
+
+M4 uses `SIM_VERSION = 2` for the multi-round lifecycle and terminal outcomes.
+It keeps tape v1 and the locked state hash layout. Hashing includes the active
+round and authoritative outcome. Rewind snapshots are presentation data.
+The three authored greybox fixtures exercise first timeout, a round-two clear
+with a cut credited to an Echo, and failure after the sixth timeout. The
+authored wave layout comes from tuning and the fixture supplies its seed.
+
+M8 uses `SIM_VERSION = 3` for generated waves and enemy rules. A v3 replay
+regenerates the wave using its seed and ID from the versioned campaign rules.
+The three named authored greybox files are read explicitly as v2 with the
+same authored inputs. All other files are read as current campaign replays.
+A fixture version mismatch for its scenario reports `re-record required`.
+The existing fixture bytes and tape v1 remain valid for the authored scenario.
+
+All persistent enemy state uses the locked stores. Spawn configs supply
+patrol waypoints and orbit coefficients. Children identify their drift
+pattern with the original spawn-list length as a sentinel. Hit masks and
+the deferred split queue are derived from the current tick and are rebuilt
+before use. Generation runs before simulation. The checked properties
+compare complete layouts across independent generation orders, and a v3
+export is replayed against the live session hash.
+
+M11 adds ten regression fixtures in total and twelve separate campaign
+clear candidates. `npm.cmd run golden:record` is the owner-operated command
+that records missing references and registers campaign pars. The browser
+suite replays them in Chromium and Firefox and compares each resulting hash
+against Node and any recorded reference. Unrecorded candidates fail in CI.
+Local Chromium matched all 22 Node replay results on 2026-11-30. Firefox
+execution remains pending because Windows Application Control blocked the
+Playwright binary. Cross-engine completion remains pending.
+[Browser suite](../vitest.browser.config.ts)
+
+The developer runs `npm.cmd run golden:record` to fill null hashes. The separate
+config announces recording, validates all replays before writing, and preserves
+existing hashes. Use `npm.cmd run golden` to verify them. A null hash reports
+UNRECORDED after a valid replay on a local run and fails in CI. An intentional
+hash change requires clearing the old hash, recording explicitly, and
+documenting the reason in the commit message.

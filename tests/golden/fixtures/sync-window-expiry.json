@@ -1,0 +1,14 @@
+{
+  "fixtureVersion": 1,
+  "simVersion": 3,
+  "tapeVersion": 1,
+  "name": "sync-window-expiry",
+  "waveId": 9,
+  "seed": 2026,
+  "rounds": [
+    "AT0ACQkAEQEAAAYABBQABQEAAgQAAAEACQEAAgEAAAEACQIAAQEACQEAAQEACQEAAAEAFAEAAAYABAIA"
+  ],
+  "ticks": 61,
+  "expectedOutcome": "running",
+  "expectedHash": "2d247a0d"
+}

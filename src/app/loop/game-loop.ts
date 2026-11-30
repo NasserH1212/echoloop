@@ -1,10 +1,12 @@
-import { FixedStep } from './fixed-step';
+import { FixedStep, MAX_FRAME_DELTA_MS } from './fixed-step';
 
 interface LoopDriver {
   now(): number;
   requestFrame(callback: () => void): number;
   cancelFrame(id: number): void;
   onStep?(tick: number): void;
+  frameScale?(now: number, clampedDelta: number): number;
+  shouldYieldAfterStep?(now: number): boolean;
   onRender(alpha: number, realDtMs: number): void;
 }
 
@@ -35,11 +37,14 @@ export class GameLoop {
       const elapsed = previous === undefined ? 0 : now - previous;
       previous = now;
       const delta = Number.isFinite(elapsed) ? Math.max(0, elapsed) : 0;
-      const steps = this.clock.advance(delta);
+      const scale =
+        this.driver.frameScale?.(now, Math.min(MAX_FRAME_DELTA_MS, delta)) ?? 1;
+      const steps = this.clock.advance(delta, scale);
       for (let i = 0; i < steps; i++) {
         this.driver.onStep?.(this.completed);
         this.completed++;
         if (generation !== this.generation) return;
+        if (this.driver.shouldYieldAfterStep?.(now)) break;
       }
       this.driver.onRender(this.clock.alpha, delta);
       if (generation === this.generation)

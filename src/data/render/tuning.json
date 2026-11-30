@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "bloom": { "strength": 0.38, "threshold": 0.56, "blurRadiusPx": 5 },
+  "shockwave": { "bandPx": 8, "gainPx": 7, "maxShiftPx": 4 },
+  "rewind": { "maxSeparationPx": 3.5 }
+}

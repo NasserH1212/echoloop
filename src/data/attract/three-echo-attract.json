@@ -1,0 +1,17 @@
+{
+  "fixtureVersion": 1,
+  "simVersion": 3,
+  "tapeVersion": 1,
+  "name": "three-echo-attract",
+  "waveId": 65536,
+  "seed": 2026,
+  "rounds": [
+    "AbAEABwACBMAABkAGAEAAGcE",
+    "AbAEABwABBMAABkAFAEAAGcE",
+    "AbAEABwAARUAABcAEQEAAGcE",
+    "AUwAABUACQkABQkAAQgAABkAEQEAAAMA"
+  ],
+  "ticks": 3676,
+  "expectedOutcome": "cleared",
+  "expectedHash": "8191c44f"
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "actorSpawn": { "x": 1070, "y": 565 },
+  "enemies": [
+    { "kind": "drifter", "x": 1390, "y": 565, "radius": 26 },
+    { "kind": "drifter", "x": 750, "y": 565, "radius": 26 },
+    { "kind": "sync", "x": 1070, "y": 200, "radius": 30 }
+  ]
+}

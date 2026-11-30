@@ -1,0 +1,12 @@
+{
+  "fixtureVersion": 1,
+  "simVersion": 2,
+  "tapeVersion": 1,
+  "name": "round-timeout",
+  "waveId": 1,
+  "seed": 2026,
+  "rounds": ["AbAEALAE"],
+  "ticks": 1200,
+  "expectedOutcome": "round-ended",
+  "expectedHash": "d5f62311"
+}

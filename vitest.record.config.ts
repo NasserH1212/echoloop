@@ -10,5 +10,6 @@ export default defineConfig({
     include: ['tests/golden/**/*.record.ts'],
     passWithNoTests: false,
     fileParallelism: false,
+    disableConsoleIntercept: true,
   },
 });

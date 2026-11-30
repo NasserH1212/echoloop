@@ -7,8 +7,160 @@
     <title>ECHOLOOP</title>
   </head>
   <body>
-    <main id="arena" aria-labelledby="game-title">
-      <h1 id="game-title">ECHOLOOP</h1>
+    <main id="arena" aria-labelledby="game-title" tabindex="-1">
+      <div id="arena-surface" aria-hidden="true"></div>
+      <div id="arena-timer" aria-hidden="true" hidden>
+        <span class="timer-top-right"></span>
+        <span class="timer-right"></span>
+        <span class="timer-bottom"></span>
+        <span class="timer-left"></span>
+        <span class="timer-top-left"></span>
+      </div>
+      <div id="boot-status" role="status" hidden>
+        <span aria-hidden="true"></span>Loading arena
+      </div>
+      <div id="start-panel" class="menu" hidden>
+        <h1 id="game-title">ECHOLOOP</h1>
+        <p class="hero-objective">Dash through every enemy.</p>
+        <p class="controls">
+          When time runs out, an Echo repeats your last round. Fight alongside
+          it.
+        </p>
+        <div class="menu-actions">
+          <button
+            id="start-round"
+            class="primary-action"
+            type="button"
+            disabled
+          >
+            Start wave<span aria-hidden="true"></span>
+          </button>
+          <button id="title-settings" type="button">Settings</button>
+        </div>
+        <p id="mobile-note" class="controls" hidden>
+          Best on desktop — keyboard required
+        </p>
+      </div>
+      <div id="round-hud" aria-label="Round status" hidden>
+        <span id="wave-number"></span>
+        <span id="round-time"></span>
+        <span id="round-number"></span>
+        <span id="round-pips"></span>
+        <span id="dash-cooldown"></span>
+        <span id="echo-legend" hidden>YOU is filled · Echoes are outlined</span>
+      </div>
+      <p id="run-hint" role="status" hidden></p>
+      <div id="round-panel" class="menu round-panel" hidden>
+        <h2 id="round-message"></h2>
+        <p id="round-detail" class="controls" hidden></p>
+        <div class="menu-actions">
+          <button
+            id="round-action"
+            class="primary-action"
+            type="button"
+            aria-describedby="round-message round-detail"
+          ></button>
+          <button id="panel-settings" type="button">Settings</button>
+          <button id="return-title" type="button">Title</button>
+        </div>
+      </div>
+      <div id="rewind-shade" aria-hidden="true" hidden></div>
+      <div id="rewind-banner" role="status" hidden>
+        <strong>REWIND</strong>
+        <span>Your last round becomes an Echo.</span>
+      </div>
+      <div id="fixture-panel" hidden>
+        <div class="debug-readouts">
+          <span id="fixture-hash"></span>
+          <span id="debug-counts"></span>
+          <span id="debug-timing"></span>
+        </div>
+        <div class="debug-controls">
+          <button id="toggle-spatial-grid" type="button" aria-pressed="false">
+            Spatial cells
+          </button>
+          <button id="toggle-hitboxes" type="button" aria-pressed="false">
+            Hitboxes
+          </button>
+          <button id="toggle-trails" type="button" aria-pressed="true">
+            Trails
+          </button>
+          <button id="toggle-bloom" type="button" aria-pressed="true" disabled>
+            Bloom
+          </button>
+          <button
+            id="toggle-shockwave"
+            type="button"
+            aria-pressed="true"
+            disabled
+          >
+            Shockwave
+          </button>
+          <button
+            id="toggle-chromatic"
+            type="button"
+            aria-pressed="true"
+            disabled
+          >
+            Rewind RGB
+          </button>
+          <button id="export-fixture" type="button">Export Fixture</button>
+        </div>
+      </div>
+      <dialog id="settings-panel" aria-labelledby="settings-title">
+        <form method="dialog">
+          <header>
+            <h2 id="settings-title">Settings</h2>
+            <button type="submit" autofocus>Close</button>
+          </header>
+          <fieldset class="feedback-controls">
+            <legend>Display and motion</legend>
+            <label
+              >Motion
+              <select id="motion-level">
+                <option value="system">System</option>
+                <option value="full">Full</option>
+                <option value="reduced">Reduced</option>
+                <option value="minimal">Minimal</option>
+              </select>
+            </label>
+            <label
+              ><span>Bloom</span> <input id="bloom" type="checkbox"
+            /></label>
+            <label
+              ><span>High contrast</span>
+              <input id="high-contrast" type="checkbox"
+            /></label>
+            <label
+              >Text size
+              <select id="text-scale">
+                <option value="1">100%</option>
+                <option value="1.25">125%</option>
+                <option value="1.5">150%</option>
+              </select>
+            </label>
+            <label
+              >Shake <input id="shake-strength" type="range" min="0" max="100"
+            /></label>
+          </fieldset>
+          <fieldset class="feedback-controls">
+            <legend>Sound</legend>
+            <label
+              >Master <input id="master-volume" type="range" min="0" max="100"
+            /></label>
+            <label
+              >SFX <input id="sfx-volume" type="range" min="0" max="100"
+            /></label>
+            <label><input id="mute" type="checkbox" /> Mute</label>
+          </fieldset>
+          <fieldset class="feedback-controls">
+            <legend>Keys</legend>
+            <div id="key-bindings"></div>
+            <p id="key-status" class="controls" role="status"></p>
+            <button id="reset-keys" type="button">Reset keys</button>
+          </fieldset>
+        </form>
+      </dialog>
       <p id="render-status" role="status" hidden></p>
       <span id="tick-readout" aria-hidden="true"
         >TICK 0 · SIM 0 Hz · FPS 0</span

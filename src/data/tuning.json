@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "actor": {
+    "radius": 18,
+    "movePerSecond": 420,
+    "pips": 3,
+    "hitInvulnMs": 750
+  },
+  "dash": {
+    "speedPerSecond": 2820,
+    "durationMs": 120,
+    "cooldownMs": 600
+  },
+  "drifter": {
+    "radius": 26
+  },
+  "greybox": {
+    "waveId": 1,
+    "seed": 2026,
+    "actorSpawn": { "x": 800, "y": 500 },
+    "drifters": [
+      { "x": 1020, "y": 505, "vx": -70, "vy": -45 },
+      { "x": 410, "y": 260, "vx": 100, "vy": 80 },
+      { "x": 1220, "y": 255, "vx": -135, "vy": 95 },
+      { "x": 1210, "y": 730, "vx": -150, "vy": -55 },
+      { "x": 460, "y": 755, "vx": 110, "vy": -100 },
+      { "x": 720, "y": 160, "vx": -75, "vy": 125 },
+      { "x": 690, "y": 845, "vx": 95, "vy": -145 }
+    ]
+  }
+}
