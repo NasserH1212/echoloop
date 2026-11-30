@@ -5,6 +5,11 @@ The public [Pages URL](https://nasserh1212.github.io/echoloop/) returned HTTP
 workspace build is available from local preview. A Pages deployment and
 developer confirmation of this build remain pending.
 
+The release verification branch passed the Node checks, production build
+and the Chromium and Firefox browser replay job. The First-Impression
+Gate remains open before a merge to `main`.
+[Verification run](https://github.com/NasserH1212/echoloop/actions/runs/46435133535)
+
 1. In the repository's GitHub **Settings → Pages**, choose **GitHub Actions**
    under **Build and deployment → Source**.
 2. Check that all fixture hashes are recorded. The explicitly delegated

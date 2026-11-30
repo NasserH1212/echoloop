@@ -2,8 +2,8 @@
 
 ## Status
 
-M12 — DELIVERED locally. README, seven-second hero GIF, capture guide, ten ADRs, MIT license and installed-package notices are ready. The final Pages release awaits passing release checks and developer confirmation.
-M11 — DELIVERED. The Chromium UI check and 22/22 replay comparisons passed. Release recording filled 18 hashes and preserved four existing fixtures byte for byte. The cross-browser GitHub Actions run is pending.
+M12 — DELIVERED on `verify/m12-release`. Packaging and automated CI passed. The First-Impression Gate remains open, so the final merge and Pages confirmation are pending.
+M11 — VERIFIED for automated acceptance under delegated §3.4. The reference measurements, 12 recorded campaign proofs and Chromium and Firefox replay job are complete. Human accessibility checks remain pending.
 M10 — DELIVERED. The developer recorded the Attract Mode hash and reported 10/10 golden checks in CI mode on 2026-11-30. They reported unclear goals and attacks and difficulty distinguishing overlapping actors. The First-Impression Gate remains pending.
 M9 — VERIFIED on 2026-11-29. The developer approved M9 delivery and the local verification of 243/243 tests, 9/9 golden checks and the production build under §3.4.
 M8 — VERIFIED on 2026-11-29. The developer reported 26/26 test files, 238/238 tests and a successful production build under §3.4.
@@ -65,7 +65,7 @@ M2 completed the §7 type definitions and added ECS, input and tape interfaces. 
 - 2026-11-29, M8 local check (Codex, Windows) passed `npm.cmd run verify` with 238/238 tests in 26 files, including enemy edge cases, rank thresholds and persistence, and 768 matching layouts across 64 seeds and two generation orders. A generated replay matched its session hash. All three recorded greybox replays passed with unchanged fixture bytes.
 - 2026-11-29, M9a/M9b local checks passed `npm.cmd run verify` at 241/241 and 243/243 respectively in 27 files. Golden passed 9/9 with all M4 hashes preserved. Chrome checked timer reset, Reduced warning, filters at DPR 1 and 2, F1 switches and the unfiltered fallback.
 - 2026-11-29, M10 local check (Codex, Windows) passed `npm.cmd run verify` with 250/250 tests in 28 files and a production build. Headless Chrome exercised the first cut and Echo, remapping, pause, retry, capture and the coarse-pointer note. The attract replay clears with three Echo kills on tick 75. CI mode passed 9/10 golden checks and rejected only the unrecorded attract hash.
-- 2026-11-30, under the developer's delegation in §18 and §3.4, the release recorder filled 18 hashes and registered 12 pars. Four pre-existing files matched their original SHA-256. Local CI mode passed `npm.cmd run verify` with 270/270 tests in 29 files and the build, and `npm.cmd run golden` with 28/28. The prior Chromium UI and replay checks passed. Local Firefox was blocked by Windows. Reference p95 was 16.8 ms and the GIF is 7 s.
+- 2026-11-30, under delegated §18 and §3.4, the recorder filled 18 hashes and registered 12 pars. Four pre-existing files matched their original SHA-256. Local CI mode passed `npm.cmd run verify` with 270/270 in 29 files and the build, `npm.cmd run golden` with 28/28 and Chromium with 22/22. GitHub Actions passed Node, production build and Chromium and Firefox on `7ba2505`. Reference p95 was 16.8 ms and the GIF is 7 s. [CI run](https://github.com/NasserH1212/echoloop/actions/runs/46435133535)
 
 ## Waves
 
@@ -77,4 +77,4 @@ Replay divergence, numeric instability, hidden state, scope creep, poor feel, re
 
 ## Next Tasks
 
-1. Verify the release branch in Chromium and Firefox on GitHub Actions. First-Impression Gate, Feel Gates 1 and 3, physical M6 smoothness, the M5 overlay and human accessibility checks remain pending. Final Pages confirmation follows an eligible release.
+1. The First-Impression Gate remains the release prerequisite before merging to `main`. Feel Gates 1 and 3, physical M6 smoothness, the M5 overlay and human accessibility checks remain pending. The developer confirms the final Pages URL after an eligible release.

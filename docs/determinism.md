@@ -113,8 +113,8 @@ does not guarantee arbitrary NaN payload preservation. A 32-bit digest can colli
 
 Node tests exercise the primitives, lint rules, local byte encoding, RNG
 streams, ECS, input latching, tape round trips, the swept capsule, and the live
-wave runner. Cross-engine determinism remains NOT VERIFIED until the M11
-browser golden job passes on Chromium and Firefox.
+wave runner. M11's Chromium and Firefox job verified cross-engine agreement
+for the recorded fixtures. [CI run](https://github.com/NasserH1212/echoloop/actions/runs/46435133535)
 
 M5 compares spatial candidates filtered by the capsule test with a full scan.
 It also compares the live simulation's ordered slice events with a
@@ -158,10 +158,10 @@ clear candidates. `npm.cmd run golden:record` is the owner-operated command
 that records missing references and registers campaign pars. The browser
 suite replays them in Chromium and Firefox and compares each resulting hash
 against Node and any recorded reference. Unrecorded candidates fail in CI.
-Local Chromium matched all 22 Node replay results on 2026-11-30. Firefox
-execution remains pending because Windows Application Control blocked the
-Playwright binary. Cross-engine completion remains pending.
-[Browser suite](../vitest.browser.config.ts)
+Local Chromium matched all 22 Node replay results in CI mode on 2026-11-30.
+Windows Application Control blocked the local Playwright Firefox binary.
+GitHub Actions ran and passed both browser projects on Ubuntu.
+[Browser suite](../vitest.browser.config.ts) · [CI run](https://github.com/NasserH1212/echoloop/actions/runs/46435133535)
 
 The developer runs `npm.cmd run golden:record` to fill null hashes. The separate
 config announces recording, validates all replays before writing, and preserves

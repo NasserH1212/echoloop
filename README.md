@@ -67,8 +67,9 @@ three motion levels, text size and control remapping.
 
 Local verification passed **270 tests** covering simulation, replay, input,
 collision, lifecycle, UI policy and tooling. There are **10 regression replays**
-and **12 recorded campaign clears**. Chromium matched Node on all 22 replays.
-The release verification branch will also exercise Firefox in GitHub Actions.
+and **12 recorded campaign clears**. Chromium and Firefox passed the
+cross-engine replay job on the release verification branch.
+[GitHub Actions run](https://github.com/NasserH1212/echoloop/actions/runs/46435133535)
 [Fully recorded status and blockers](docs/PROGRESS.md) · [Golden tests](tests/golden/replay.test.ts) · [Browser suite](vitest.browser.config.ts)
 
 The project owner records missing reference hashes with
